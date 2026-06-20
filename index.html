@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RedPulse — Blood Donor App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── BACKGROUND SLIDESHOW ── -->
+  <div class="bg-slideshow">
+    <div class="bg-slide active" style="background-image:url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1200&q=85')"></div>
+  
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>🩸 The pulse of life carried through blood donation.</span>
+      <span>🩸 The pulse of life carried through blood donation.</span>
+      <span>🩸 The pulse of life carried through blood donation.</span>
+      <span>🩸 The pulse of life carried through blood donation.</span>
+      <span>🩸 The pulse of life carried through blood donation.</span>
+      <span>🩸 The pulse of life carried through blood donation.</span>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- ── TOP BAR ── -->
+    <div class="topbar hidden" id="topbar">
+      <button class="back-btn" onclick="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <span class="page-title" id="pageTitle">RedPulse</span>
+      <div class="topbar-logo">🩸 RedPulse</div>
+    </div>
+
+    <!-- ════════════════════════
+         LOGIN PAGE
+    ════════════════════════ -->
+    <div class="page active" id="loginPage">
+      <div class="login-hero">
+        <div class="drop-icon">🩸</div>
+        <h1 class="brand-name">RedPulse</h1>
+        <p class="brand-quote">"The pulse of life carried through blood donation."</p>
+      </div>
+      <div class="glass-card">
+        <h2 class="card-heading">Welcome Back</h2>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="Enter your username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <button class="btn btn-red" onclick="login()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Login
+        </button>
+        <p class="auth-switch">New here? <span onclick="navigate('signupPage','Create Account')">Create Account</span></p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill"><span class="stat-num">12K+</span><span class="stat-lbl">Donors</span></div>
+        <div class="stat-pill"><span class="stat-num">8,400</span><span class="stat-lbl">Lives Saved</span></div>
+        <div class="stat-pill"><span class="stat-num">240+</span><span class="stat-lbl">Cities</span></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         SIGNUP PAGE
+    ════════════════════════ -->
+    <div class="page hidden" id="signupPage">
+      <div class="page-pad">
+        <div class="glass-card">
+          <h2 class="card-heading">Create Account</h2>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regFullName" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="regUser" placeholder="Choose a username">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPass" placeholder="Minimum 6 characters">
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="regPass2" placeholder="Repeat password">
+          </div>
+          <button class="btn btn-red" onclick="signup()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Create Account
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         HOME PAGE
+    ════════════════════════ -->
+    <div class="page hidden" id="homePage">
+      <div class="home-hero">
+        <div class="drop-icon sm">🩸</div>
+        <h2 class="welcome-text">Welcome, <span id="welcomeName">User</span></h2>
+        <p class="welcome-sub">Choose your role to continue</p>
+      </div>
+      <div class="role-cards">
+        <button class="role-card donor-role" onclick="navigate('donorMenuPage','Donor Portal')">
+          <div class="role-icon">💉</div>
+          <div class="role-info">
+            <h3>I'm a Donor</h3>
+            <p>Register &amp; accept blood requests near you</p>
+          </div>
+          <div class="role-arrow">›</div>
+        </button>
+        <button class="role-card requester-role" onclick="navigate('requesterMenuPage','Requester Portal')">
+          <div class="role-icon">🏥</div>
+          <div class="role-info">
+            <h3>I Need Blood</h3>
+            <p>Submit a request and track donor responses</p>
+          </div>
+          <div class="role-arrow">›</div>
+        </button>
+      </div>
+      <button class="btn btn-ghost-white" onclick="logout()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+
+    <!-- ════════════════════════
+         DONOR MENU
+    ════════════════════════ -->
+    <div class="page hidden" id="donorMenuPage">
+      <div class="profile-hero">
+        <div class="profile-avatar" id="donorAvatarDisplay">💉</div>
+        <h2 id="donorProfileName">Your Name</h2>
+        <p>Verified Blood Donor · RedPulse</p>
+      </div>
+      <div class="page-pad">
+        <button class="menu-row" onclick="navigate('donorRegPage','Donor Registration')">
+          <div class="menu-icon">📋</div>
+          <div class="menu-text"><h4>Registration</h4><p>Set up your donor profile</p></div>
+          <div class="menu-arrow">›</div>
+        </button>
+        <button class="menu-row" onclick="navigate('requestListPage','Blood Requests')">
+          <div class="menu-icon">📬</div>
+          <div class="menu-text"><h4>View Requests</h4><p>See urgent blood requests near you</p></div>
+          <div class="menu-arrow">›</div>
+        </button>
+        <button class="menu-row" onclick="navigate('donorHistoryPage','My Donations')">
+          <div class="menu-icon">🏅</div>
+          <div class="menu-text"><h4>My Donations</h4><p>Track your donation history &amp; certificates</p></div>
+          <div class="menu-arrow">›</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         DONOR REGISTRATION
+    ════════════════════════ -->
+    <div class="page hidden" id="donorRegPage">
+      <div class="page-pad">
+        <div class="step-banner">Fill your details to become a verified RedPulse donor. All information is secured and encrypted.</div>
+
+        <div class="form-section">
+          <div class="section-label">Personal Information</div>
+          <div class="form-group">
+            <label>Profile Photo</label>
+            <div class="upload-box" onclick="triggerUpload('donorPhoto')">
+              <div class="upload-icon-wrap">📷</div>
+              <p>Tap to upload photo</p>
+              <img class="preview-img" id="donorPhotoPreview" alt="preview">
+              <input type="file" id="donorPhoto" accept="image/*" onchange="previewImage(this,'donorPhotoPreview')">
+            </div>
+          </div>
+          <div class="form-group"><label>Full Name</label><input type="text" id="dName" placeholder="As on Aadhar card"></div>
+          <div class="form-row">
+            <div class="form-group half"><label>Age</label><input type="number" id="dAge" placeholder="18–65" min="18" max="65"></div>
+            <div class="form-group half">
+              <label>Gender</label>
+              <select id="dGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Blood Group</label>
+            <div class="blood-group-grid" id="bloodGroupGrid">
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">A+</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">A−</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">B+</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">B−</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">AB+</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">AB−</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">O+</button>
+              <button type="button" class="bg-btn" onclick="selectBlood(this)">O−</button>
+            </div>
+            <input type="hidden" id="dBlood">
+          </div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="dPhone" placeholder="+91 XXXXX XXXXX"></div>
+          <div class="form-group"><label>Address / City</label><input type="text" id="dAddress" placeholder="City, State"></div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-label">Identity Verification</div>
+          <div class="form-group"><label>Aadhar Number</label><input type="text" id="dAadhar" placeholder="XXXX XXXX XXXX" maxlength="14"></div>
+          <div class="form-group">
+            <label>Medical Certificate</label>
+            <div class="upload-box" onclick="triggerUpload('medCert')">
+              <div class="upload-icon-wrap">📄</div>
+              <p>Upload medical certificate</p>
+              <img class="preview-img" id="medCertPreview" alt="preview">
+              <input type="file" id="medCert" accept="image/*" onchange="previewImage(this,'medCertPreview')">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-label">Health Information</div>
+          <div class="form-group">
+            <label>Smoking / Alcohol Habits</label>
+            <select id="dHabits"><option value="">Select</option><option>None</option><option>Occasional Smoking</option><option>Occasional Alcohol</option><option>Both occasionally</option></select>
+          </div>
+          <div class="form-group"><label>Days Since Last Donation</label><input type="number" id="dLastDonate" placeholder="e.g. 90 (minimum 56 days)"></div>
+        </div>
+
+        <button class="btn btn-red" onclick="saveDonorProfile()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Save &amp; Register as Donor
+        </button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         REQUEST LIST (Donor)
+    ════════════════════════ -->
+    <div class="page hidden" id="requestListPage">
+      <div class="page-pad">
+        <div class="list-header">
+          <h3>Urgent Requests</h3>
+          <span class="live-badge">● LIVE</span>
+        </div>
+        <div id="requestListContent"></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         DONOR HISTORY
+    ════════════════════════ -->
+    <div class="page hidden" id="donorHistoryPage">
+      <div class="page-pad">
+        <div class="double-stat">
+          <div class="d-stat"><div class="d-num" id="totalDonations">0</div><div class="d-lbl">Donations</div></div>
+          <div class="d-stat-divider"></div>
+          <div class="d-stat"><div class="d-num" id="livesSaved">0</div><div class="d-lbl">Lives Saved</div></div>
+        </div>
+        <div class="section-label" style="margin-top:20px;">Donation History</div>
+        <div id="historyList">
+          <div class="empty-state">No donations yet.<br>Accept a request to get started.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         REQUESTER MENU
+    ════════════════════════ -->
+    <div class="page hidden" id="requesterMenuPage">
+      <div class="profile-hero requester-hero">
+        <div class="profile-avatar">🏥</div>
+        <h2>Requester Portal</h2>
+        <p>Find verified blood donors fast</p>
+      </div>
+      <div class="page-pad">
+        <button class="menu-row" onclick="navigate('requesterRegPage','Submit a Request')">
+          <div class="menu-icon">📝</div>
+          <div class="menu-text"><h4>Submit a Request</h4><p>Register patient &amp; blood requirement</p></div>
+          <div class="menu-arrow">›</div>
+        </button>
+        <button class="menu-row" onclick="navigate('notificationsPage','Notifications')">
+          <div class="menu-icon">🔔</div>
+          <div class="menu-text"><h4>View Notifications</h4><p>See donor responses and status updates</p></div>
+          <div class="menu-arrow">›</div>
+        </button>
+        <button class="menu-row" onclick="navigate('myRequestsPage','My Requests')">
+          <div class="menu-icon">📋</div>
+          <div class="menu-text"><h4>My Requests</h4><p>Track all submitted blood requests</p></div>
+          <div class="menu-arrow">›</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         REQUESTER REGISTRATION
+    ════════════════════════ -->
+    <div class="page hidden" id="requesterRegPage">
+      <div class="page-pad">
+        <div class="step-banner urgent-banner">🚨 Submit your request — verified donors nearby will be alerted immediately.</div>
+
+        <div class="form-section">
+          <div class="section-label">Patient Details</div>
+          <div class="form-group">
+            <label>Patient Photo</label>
+            <div class="upload-box" onclick="triggerUpload('patientPhoto')">
+              <div class="upload-icon-wrap">👤</div>
+              <p>Upload patient photo</p>
+              <img class="preview-img" id="patientPhotoPreview" alt="preview">
+              <input type="file" id="patientPhoto" accept="image/*" onchange="previewImage(this,'patientPhotoPreview')">
+            </div>
+          </div>
+          <div class="form-group"><label>Patient Name</label><input type="text" id="rPatient" placeholder="Full name"></div>
+          <div class="form-group"><label>Aadhar Number</label><input type="text" id="rAadhar" placeholder="XXXX XXXX XXXX" maxlength="14"></div>
+          <div class="form-group">
+            <label>Blood Group Needed</label>
+            <div class="blood-group-grid" id="reqBloodGrid">
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">A+</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">A−</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">B+</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">B−</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">AB+</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">AB−</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">O+</button>
+              <button type="button" class="bg-btn" onclick="selectReqBlood(this)">O−</button>
+            </div>
+            <input type="hidden" id="rBlood">
+          </div>
+          <div class="form-row">
+            <div class="form-group half"><label>Units Required</label><input type="number" id="rUnits" placeholder="e.g. 2" min="1"></div>
+            <div class="form-group half"><label>Contact Number</label><input type="tel" id="rContact" placeholder="+91 XXXXX"></div>
+          </div>
+          <div class="form-group"><label>Hospital Name</label><input type="text" id="rHospital" placeholder="Hospital / clinic name"></div>
+          <div class="form-group">
+            <label>Emergency Type</label>
+            <select id="rEmergency">
+              <option value="">Select emergency type</option>
+              <option>Surgery</option><option>Accident</option>
+              <option>Cancer Treatment</option><option>Childbirth</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-label">Medical Proof</div>
+          <div class="form-group">
+            <label>Medical Certificate</label>
+            <div class="upload-box" onclick="triggerUpload('reqMedCert')">
+              <div class="upload-icon-wrap">📄</div>
+              <p>Upload doctor's certificate</p>
+              <img class="preview-img" id="reqMedCertPreview" alt="preview">
+              <input type="file" id="reqMedCert" accept="image/*" onchange="previewImage(this,'reqMedCertPreview')">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-red" onclick="submitRequest()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Submit Emergency Request
+        </button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         NOTIFICATIONS
+    ════════════════════════ -->
+    <div class="page hidden" id="notificationsPage">
+      <div class="page-pad">
+        <div class="list-header"><h3>Donor Responses</h3><span class="live-badge">● LIVE</span></div>
+        <div class="notif-card">
+          <div class="notif-avatar">A</div>
+          <div class="notif-info">
+            <h4>Arjun Sharma <span class="blood-chip">O+</span></h4>
+            <p>2 mins ago · 2.4 km away</p>
+          </div>
+          <span class="status-chip accepted">✓ Accepted</span>
+        </div>
+        <div class="notif-card">
+          <div class="notif-avatar" style="background:linear-gradient(135deg,#7b0018,#c8102e)">S</div>
+          <div class="notif-info">
+            <h4>Sneha Reddy <span class="blood-chip">B+</span></h4>
+            <p>18 mins ago · 5.1 km · ETA 12 min</p>
+          </div>
+          <span class="status-chip onway">🚗 On Way</span>
+        </div>
+        <div class="notif-card">
+          <div class="notif-avatar" style="background:linear-gradient(135deg,#a00020,#c8102e)">V</div>
+          <div class="notif-info">
+            <h4>Vikram Nair <span class="blood-chip">O+</span></h4>
+            <p>35 mins ago · 8.7 km away</p>
+          </div>
+          <span class="status-chip reviewing">⏳ Reviewing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         MY REQUESTS
+    ════════════════════════ -->
+    <div class="page hidden" id="myRequestsPage">
+      <div class="page-pad">
+        <div class="list-header"><h3>My Requests</h3></div>
+        <div id="myRequestsList">
+          <div class="empty-state">No requests submitted yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════
+         CERTIFICATE
+    ════════════════════════ -->
+    <div class="page hidden" id="certificatePage">
+      <div class="page-pad">
+        <div class="confetti-row">🎊 🩸 🎊</div>
+        <div class="certificate">
+          <div class="cert-header">
+            <div class="cert-flag">🇮🇳</div>
+            <div class="cert-gov">Government of India</div>
+            <div class="cert-ministry">Ministry of Health &amp; Family Welfare</div>
+            <h1 class="cert-title">Appreciation Certificate</h1>
+            <div class="cert-subtitle">Blood Donation — Social Service Recognition</div>
+          </div>
+          <div class="cert-body">
+            <p class="cert-presented">This is to certify that</p>
+            <div class="cert-name" id="certDonorName">Donor Name</div>
+            <p class="cert-desc">has voluntarily and selflessly donated blood, directly contributing to saving a precious human life. This noble act of humanitarian service is acknowledged and deeply honoured by the Government of India.</p>
+            <div class="cert-meta">
+              <div class="cert-meta-item"><span class="meta-label">Programme</span><span class="meta-val">RedPulse National Blood Donor Drive</span></div>
+              <div class="cert-meta-item"><span class="meta-label">Certificate ID</span><span class="meta-val" id="certId">RP-000000</span></div>
+              <div class="cert-meta-item"><span class="meta-label">Date</span><span class="meta-val" id="certDate">—</span></div>
+            </div>
+            <div class="cert-seals">
+              <div class="cert-seal"><div class="seal-ring"><span>🏥</span>Medical</div><p>Verified by<br>Health Authority</p></div>
+              <div class="cert-seal"><div class="seal-ring"><span>🩸</span>Donor</div><p>Registered<br>Blood Bank</p></div>
+              <div class="cert-seal"><div class="seal-ring"><span>⚖️</span>Govt</div><p>Official<br>Government Seal</p></div>
+            </div>
+          </div>
+          <div class="cert-footer">
+            RedPulse · Ministry of Health &amp; Family Welfare, Government of India
+          </div>
+        </div>
+        <button class="btn btn-red" style="margin-top:18px" onclick="navigate('homePage','')">
+          Back to Home
+        </button>
+        <button class="btn btn-outline-red" onclick="showToast('Certificate saved!')">
+          📸 Save Certificate
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /app -->
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
